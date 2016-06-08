@@ -23,7 +23,8 @@ connmanを使ってブリッジを建てられないかとも考えたが、面�
 ついでにスクリプト起動用にchkconfigもインストール。
 `$ sudo apt-get install chkconfig`
 
-下記のスクリプトを'/etc/init.d/vpnserver'にviなどで保存する。
+下記のスクリプトを'/etc/init.d/vpnserver'に保存する。
+
 
 # 起動スクリプトの登録
 スクリプトを作成したら、登録する。
