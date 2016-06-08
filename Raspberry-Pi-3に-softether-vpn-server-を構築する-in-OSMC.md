@@ -12,6 +12,7 @@ connmanを使ってブリッジを建てられないかとも考えたが、面�
 まずは、インストールから。
 下記サイトなどを参考にしてインストール(まるなげ)
 [http://qiita.com/neronplex/items/84162ec1de520bb75a11](http://qiita.com/neronplex/items/84162ec1de520bb75a11)
+
 また、インストール終了後にwindowsなどからサーバー管理ソフトを使い、ローカルブリッジとして、tapインターフェースを作成しておく。
 
 # 起動スクリプトの作成
