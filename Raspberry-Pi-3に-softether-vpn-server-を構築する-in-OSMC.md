@@ -178,7 +178,7 @@ exit 0
 # 起動スクリプトの登録
 スクリプトを作成したら、登録する。
 
-`$ sudo chkconfig --add /etc/init.d/vpnserver`
+`$ sudo chkconfig --add vpnserver`
 
 そして再起動
 
