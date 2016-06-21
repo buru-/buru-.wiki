@@ -48,6 +48,7 @@ connmanを使ってブリッジを建てられないかとも考えたが、面�
 # Description:              Start vpnserver daemon SoftEther VPN Server
 ### END INIT INFO
 
+# softether vpnを設置したpath
 DAEMON=/usr/local/vpnserver/vpnserver
 LOCK=/var/lock/vpnserver
 
@@ -125,7 +126,11 @@ ip link set $tap master $br || exit 1
 sudo modprobe tun
 
 . /lib/lsb/init-functions
-test -x $DAEMON || exit 0
+if [ ! -x $DAEMON ]
+then
+		log_warning_msg " Cannot find "$DAEMON" folder." "vpnserver"
+		exit 1
+fi
 
 case "$1" in
 start)
@@ -139,14 +144,12 @@ if [ -z "$br" ]
 then
 	init_br
 fi
-log_end_msg 0
 ;;
 
 stop)
 vpn_stop
 rm $LOCK
 sleep 2
-log_end_msg 0
 ;;
 
 restart)
@@ -154,7 +157,6 @@ vpn_stop
 sleep 2
 vpn_start
 sleep 5
-log_end_msg 0
 ;;
 
 status)
@@ -191,14 +193,12 @@ exit 0
 # おわりに
 早足で駆けたが、一応はこんなところ。
 
-重要なのは起動スクリプトでブリッジを作ってしまえばこっちもの。
-
 あとはルータのポートを開放するなりで外部からもVPN接続できるようになる。
 
 
 
 
-### 参考にさせていただいたサイト:
+### 参考サイト:
 * [http://xn--u9j0md1592aqmt715c.net/raspberry-pi2-vpnserver-part1/](http://xn--u9j0md1592aqmt715c.net/raspberry-pi2-vpnserver-part1/)
 * [http://qiita.com/neronplex/items/84162ec1de520bb75a11](http://qiita.com/neronplex/items/84162ec1de520bb75a11)
 * [https://discourse.osmc.tv/t/osmc-alpha-4-nfs-root-and-hostapd-in-bridge-mode/1560](https://discourse.osmc.tv/t/osmc-alpha-4-nfs-root-and-hostapd-in-bridge-mode/1560)
