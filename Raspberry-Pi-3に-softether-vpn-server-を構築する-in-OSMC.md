@@ -22,6 +22,7 @@ connmanを使ってブリッジを建てられないかとも考えたが、面�
 
 また、インストール終了後にwindowsなどからサーバー管理ソフトを使い、ローカルブリッジとして、tapインターフェースを作成しておく。
 
+(参考：[http://xn--u9j0md1592aqmt715c.net/raspberry-pi2-vpnserver-part2/](http://xn--u9j0md1592aqmt715c.net/raspberry-pi2-vpnserver-part2/))
 # 起動スクリプトの作成
 インストールが終わったら、次は起動スクリプト。
 
@@ -118,7 +119,6 @@ then
         #echo "Adding default gateway: $rt..."
         ip route add $rt || ip route replace $rt
 fi
-#ifconfig $br0 broadcast 192.168.0.255
 tap=`/sbin/ifconfig -a| awk '$1 ~ /^tap/ {print $1}'`
 ip link set $tap master $br || exit 1
 }
